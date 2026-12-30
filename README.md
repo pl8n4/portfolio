@@ -50,11 +50,22 @@ npm run lint     # run ESLint
 
 ## Deployment
 
-This repo includes a GitHub Actions workflow for Azure Static Web Apps at
-`.github/workflows/azure-static-web-apps-black-mud-0791fa010.yml`.
+The public portfolio is served at [pablolasarte.dev](https://pablolasarte.dev) by
+Nginx on the home OptiPlex, via a dedicated Cloudflare Tunnel (not GitHub Pages).
 
-- Builds on pushes to `main` and deploys the `dist/` output
-- Requires the repo secret `AZURE_STATIC_WEB_APPS_API_TOKEN_BLACK_MUD_0791FA010`
+- Push or merge changes to `main`. GitHub Actions installs dependencies, builds
+  the Vite site, and publishes only the static output and source commit marker
+  to the generated `production-build` branch.
+- The OptiPlex checks for new builds every minute and switches to a validated
+  release atomically. A failed build or download leaves the previous site live.
+- No GitHub runner, inbound SSH connection, or GitHub credentials are required
+  on the server. Do not edit the generated branch directly.
+- Check the workflow in [Actions](https://github.com/pl8n4/portfolio/actions);
+  verify the live commit at
+  [deploy-version.txt](https://pablolasarte.dev/deploy-version.txt).
+
+The server deployment configuration lives in `~/services/portfolio` on
+the OptiPlex; see its local deployment runbook for manual checks and rollback.
 
 ## Contact
 
